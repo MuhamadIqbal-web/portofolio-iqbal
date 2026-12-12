@@ -11,9 +11,10 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{green:{DEFAULT:'#42f5a1'}}}}};</script>
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
 
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -338,11 +339,11 @@
 
             <div class="grid-bg relative overflow-hidden rounded-2xl bg-[#0b2119]">
               <img
-  src="images/iqbal.jpeg"
-  alt="Foto profil sementara Muhamad Iqbal"
-  class="hero-photo h-[400px] w-full object-cover object-center sm:h-[480px]"
-  onerror="this.style.display='none';document.getElementById('photoFallback').classList.remove('hidden')"
->
+                src="D:\Provoks HTML\images\iqbal.jpeg"
+                alt="Foto profil sementara Muhamad Iqbal"
+                class="hero-photo h-[400px] w-full object-cover object-center sm:h-[480px]"
+                onerror="this.style.display='none';document.getElementById('photoFallback').classList.remove('hidden')"
+              >
 
               <div id="photoFallback" class="hidden h-[400px] items-center justify-center text-7xl font-bold text-green sm:h-[480px]">
                 MI.
@@ -437,60 +438,79 @@
     </section>
 
 
-    <!-- ================= SKILLS ================= -->
+<!-- ================= SKILLS ================= -->
     <section id="skills" class="section-border">
       <div class="mx-auto max-w-7xl px-5 py-20 lg:px-10">
         <div class="reveal mb-10">
           <p class="mb-3 text-sm font-bold tracking-[.2em] text-green">02 / SKILLS</p>
-          <h2 class="text-4xl font-bold">Tools & <span class="gradient-text">Technologies.</span></h2>
+          <h2 class="text-4xl font-bold">Tools &amp; <span class="gradient-text">Technologies.</span></h2>
           <p class="mt-4 max-w-2xl leading-7 text-slate-400">
             Beberapa teknologi dan tools yang saya gunakan atau pelajari
             dalam pengembangan perangkat lunak dan desain digital.
           </p>
         </div>
 
-        <div class="grid gap-8 lg:grid-cols-2">
+        <div class="grid items-start gap-8 lg:grid-cols-2">
           <div class="reveal">
             <h3 class="mb-5 flex items-center gap-2 text-lg font-bold">
               <i data-lucide="terminal" class="h-5 w-5 text-green"></i>
               Development
             </h3>
-
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><i data-lucide="code" class="h-5 w-5"></i></div>
                 <p class="font-semibold">HTML</p>
                 <p class="mt-1 text-xs text-slate-500">Markup</p>
               </div>
-
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><i data-lucide="palette" class="h-5 w-5"></i></div>
                 <p class="font-semibold">CSS</p>
                 <p class="mt-1 text-xs text-slate-500">Styling</p>
               </div>
-
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><i data-lucide="wind" class="h-5 w-5"></i></div>
                 <p class="font-semibold">Tailwind CSS</p>
                 <p class="mt-1 text-xs text-slate-500">CSS framework</p>
               </div>
-
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><i data-lucide="file-code" class="h-5 w-5"></i></div>
                 <p class="font-semibold">JavaScript</p>
                 <p class="mt-1 text-xs text-slate-500">Programming</p>
               </div>
-
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><span class="font-bold">TS</span></div>
                 <p class="font-semibold">TypeScript</p>
                 <p class="mt-1 text-xs text-slate-500">Programming</p>
               </div>
-
+              <div class="card-hover glass rounded-xl p-4">
+                <div class="skill-icon mb-3"><span class="font-bold">C</span></div>
+                <p class="font-semibold">C</p>
+                <p class="mt-1 text-xs text-slate-500">Programming</p>
+              </div>
+              <div class="card-hover glass rounded-xl p-4">
+                <div class="skill-icon mb-3"><i data-lucide="coffee" class="h-5 w-5"></i></div>
+                <p class="font-semibold">Java</p>
+                <p class="mt-1 text-xs text-slate-500">Programming</p>
+              </div>
+              <div class="card-hover glass rounded-xl p-4">
+                <div class="skill-icon mb-3"><i data-lucide="leaf" class="h-5 w-5"></i></div>
+                <p class="font-semibold">Spring Boot</p>
+                <p class="mt-1 text-xs text-slate-500">Java framework</p>
+              </div>
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><i data-lucide="database" class="h-5 w-5"></i></div>
-                <p class="font-semibold">PHP & MySQL</p>
-                <p class="mt-1 text-xs text-slate-500">Backend & database</p>
+                <p class="font-semibold">PHP &amp; MySQL</p>
+                <p class="mt-1 text-xs text-slate-500">Backend &amp; database</p>
+              </div>
+              <div class="card-hover glass rounded-xl p-4">
+                <div class="skill-icon mb-3"><i data-lucide="server" class="h-5 w-5"></i></div>
+                <p class="font-semibold">Laravel</p>
+                <p class="mt-1 text-xs text-slate-500">PHP framework</p>
+              </div>
+              <div class="card-hover glass rounded-xl p-4">
+                <div class="skill-icon mb-3"><i data-lucide="flame" class="h-5 w-5"></i></div>
+                <p class="font-semibold">CodeIgniter 4</p>
+                <p class="mt-1 text-xs text-slate-500">PHP framework</p>
               </div>
             </div>
           </div>
@@ -500,36 +520,48 @@
               <i data-lucide="pen-tool" class="h-5 w-5 text-green"></i>
               Design
             </h3>
-
             <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><i data-lucide="search" class="h-5 w-5"></i></div>
                 <p class="font-semibold">UI/UX Research</p>
                 <p class="mt-1 text-xs text-slate-500">User insights</p>
               </div>
-
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><i data-lucide="layout" class="h-5 w-5"></i></div>
                 <p class="font-semibold">UI/UX Design</p>
                 <p class="mt-1 text-xs text-slate-500">Digital products</p>
               </div>
-
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><i data-lucide="brush" class="h-5 w-5"></i></div>
                 <p class="font-semibold">Graphic Design</p>
                 <p class="mt-1 text-xs text-slate-500">Visual communication</p>
               </div>
-
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><span class="font-bold">F</span></div>
                 <p class="font-semibold">Figma</p>
                 <p class="mt-1 text-xs text-slate-500">Interface design</p>
               </div>
-
               <div class="card-hover glass rounded-xl p-4">
                 <div class="skill-icon mb-3"><span class="font-bold">P</span></div>
                 <p class="font-semibold">Penpot</p>
                 <p class="mt-1 text-xs text-slate-500">Prototyping</p>
+              </div>
+              <div class="card-hover glass rounded-xl p-4">
+                <div class="skill-icon mb-3"><span class="font-bold">Ai</span></div>
+                <p class="font-semibold">Adobe Illustrator</p>
+                <p class="mt-1 text-xs text-slate-500">Vector graphics</p>
+              </div>
+            </div>
+
+            <h3 class="mt-8 mb-5 flex items-center gap-2 text-lg font-bold">
+              <i data-lucide="container" class="h-5 w-5 text-green"></i>
+              DevOps &amp; Tools
+            </h3>
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div class="card-hover glass rounded-xl p-4">
+                <div class="skill-icon mb-3"><i data-lucide="container" class="h-5 w-5"></i></div>
+                <p class="font-semibold">Docker</p>
+                <p class="mt-1 text-xs text-slate-500">Containerization</p>
               </div>
             </div>
           </div>
