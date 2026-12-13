@@ -60,10 +60,6 @@
       background: var(--green);
     }
 
-    .section-border {
-      border-bottom: 1px solid var(--border);
-    }
-
     .glass {
       background: rgba(10, 23, 20, 0.85);
       border: 1px solid var(--border);
@@ -412,6 +408,73 @@
 
     @keyframes blink { 50% { opacity: 0; } }
 
+    /* ===== Skills ===== */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+      gap: 10px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 8px 12px 8px 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(255,255,255,.02);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-3px);
+      border-color: rgba(66,245,161,.55);
+      background: rgba(66,245,161,.07);
+    }
+
+    .chip-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(66,245,161,.09);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ===== Footer ===== */
+    .footer-name {
+      display: block;
+      width: 100%;
+      margin: 32px 0 20px;
+    }
+
+    .footer-name text {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 800;
+      font-size: 165px;
+      letter-spacing: -0.05em;
+    }
+
+    .footer-key {
+      display: inline-block;
+      margin: 0 4px;
+      padding: 2px 8px;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
     /* ===== Terminal ===== */
     .term-window {
       width: 100%;
@@ -579,7 +642,7 @@
 
   <!-- ================= HOME ================= -->
   <main>
-    <section id="home" class="section-border relative flex min-h-screen items-center overflow-hidden">
+    <section id="home" class="relative flex min-h-screen items-center overflow-hidden">
       <div class="grid-bg absolute inset-0 opacity-60"></div>
       <div class="pointer-events-none absolute -left-32 top-24 h-72 w-72 rounded-full bg-emerald-500/10 blur-[110px]"></div>
       <div class="pointer-events-none absolute right-0 top-10 h-80 w-80 rounded-full bg-green-400/10 blur-[130px]"></div>
@@ -610,7 +673,7 @@
     </section>
 
     <!-- ================= ABOUT ME ================= -->
-    <section id="about" class="section-border">
+    <section id="about">
       <div class="mx-auto max-w-7xl px-5 py-20 lg:px-10">
         <p class="reveal mb-4 text-center text-sm font-bold tracking-[.2em] text-green">01 / ABOUT ME</p>
 
@@ -741,128 +804,77 @@
 
 
 <!-- ================= SKILLS ================= -->
-    <section id="skills" class="section-border">
+    <section id="skills">
       <div class="mx-auto max-w-7xl px-5 py-20 lg:px-10">
-        <div class="reveal mb-10">
+        <div class="reveal mx-auto mb-12 max-w-2xl text-center">
           <p class="mb-3 text-sm font-bold tracking-[.2em] text-green">02 / SKILLS</p>
-          <h2 class="text-4xl font-bold">Tools &amp; <span class="gradient-text">Technologies.</span></h2>
-          <p class="mt-4 max-w-2xl leading-7 text-slate-400">Technologies and tools I use or am learning for software development and digital design.</p>
+          <h2 class="text-4xl sm:text-5xl">Tools &amp; <span class="gradient-text">Technologies.</span></h2>
+          <p class="mt-4 leading-7 text-slate-400">Technologies and tools I use or am learning for software development and digital design.</p>
         </div>
 
-        <div class="grid items-start gap-8 lg:grid-cols-2">
-          <div class="reveal">
-            <h3 class="mb-5 flex items-center gap-2 text-lg font-bold">
-              <i data-lucide="terminal" class="h-5 w-5 text-green"></i>
-              Development
-            </h3>
-            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="code" class="h-5 w-5"></i></div>
-                <p class="font-semibold">HTML</p>
-                <p class="mt-1 text-xs text-slate-500">Markup</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="palette" class="h-5 w-5"></i></div>
-                <p class="font-semibold">CSS</p>
-                <p class="mt-1 text-xs text-slate-500">Styling</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="wind" class="h-5 w-5"></i></div>
-                <p class="font-semibold">Tailwind CSS</p>
-                <p class="mt-1 text-xs text-slate-500">CSS framework</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="file-code" class="h-5 w-5"></i></div>
-                <p class="font-semibold">JavaScript</p>
-                <p class="mt-1 text-xs text-slate-500">Programming</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><span class="font-bold">TS</span></div>
-                <p class="font-semibold">TypeScript</p>
-                <p class="mt-1 text-xs text-slate-500">Programming</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><span class="font-bold">C</span></div>
-                <p class="font-semibold">C</p>
-                <p class="mt-1 text-xs text-slate-500">Programming</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="coffee" class="h-5 w-5"></i></div>
-                <p class="font-semibold">Java</p>
-                <p class="mt-1 text-xs text-slate-500">Programming</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="leaf" class="h-5 w-5"></i></div>
-                <p class="font-semibold">Spring Boot</p>
-                <p class="mt-1 text-xs text-slate-500">Java framework</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="database" class="h-5 w-5"></i></div>
-                <p class="font-semibold">PHP &amp; MySQL</p>
-                <p class="mt-1 text-xs text-slate-500">Backend &amp; database</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="server" class="h-5 w-5"></i></div>
-                <p class="font-semibold">Laravel</p>
-                <p class="mt-1 text-xs text-slate-500">PHP framework</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="flame" class="h-5 w-5"></i></div>
-                <p class="font-semibold">CodeIgniter 4</p>
-                <p class="mt-1 text-xs text-slate-500">PHP framework</p>
+        <div class="grid gap-5 lg:grid-cols-2">
+          <div class="reveal glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center gap-4">
+              <div class="skill-icon shrink-0"><i data-lucide="layout" class="h-5 w-5"></i></div>
+              <div>
+                <h3 class="text-xl">Frontend</h3>
+                <p class="mt-1 text-sm text-slate-400">Building responsive and interactive interfaces.</p>
               </div>
             </div>
+            <ul class="chip-grid">
+              <li class="chip"><span class="chip-icon"><i data-lucide="code" class="h-4 w-4"></i></span><span>HTML</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="palette" class="h-4 w-4"></i></span><span>CSS</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="file-code" class="h-4 w-4"></i></span><span>JavaScript</span></li>
+              <li class="chip"><span class="chip-icon">TS</span><span>TypeScript</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="wind" class="h-4 w-4"></i></span><span>Tailwind CSS</span></li>
+            </ul>
           </div>
-
-          <div class="reveal">
-            <h3 class="mb-5 flex items-center gap-2 text-lg font-bold">
-              <i data-lucide="pen-tool" class="h-5 w-5 text-green"></i>
-              Design
-            </h3>
-            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="search" class="h-5 w-5"></i></div>
-                <p class="font-semibold">UI/UX Research</p>
-                <p class="mt-1 text-xs text-slate-500">User insights</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="layout" class="h-5 w-5"></i></div>
-                <p class="font-semibold">UI/UX Design</p>
-                <p class="mt-1 text-xs text-slate-500">Digital products</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="brush" class="h-5 w-5"></i></div>
-                <p class="font-semibold">Graphic Design</p>
-                <p class="mt-1 text-xs text-slate-500">Visual communication</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><span class="font-bold">F</span></div>
-                <p class="font-semibold">Figma</p>
-                <p class="mt-1 text-xs text-slate-500">Interface design</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><span class="font-bold">P</span></div>
-                <p class="font-semibold">Penpot</p>
-                <p class="mt-1 text-xs text-slate-500">Prototyping</p>
-              </div>
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><span class="font-bold">Ai</span></div>
-                <p class="font-semibold">Adobe Illustrator</p>
-                <p class="mt-1 text-xs text-slate-500">Vector graphics</p>
+          <div class="reveal glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center gap-4">
+              <div class="skill-icon shrink-0"><i data-lucide="server" class="h-5 w-5"></i></div>
+              <div>
+                <h3 class="text-xl">Backend &amp; Programming</h3>
+                <p class="mt-1 text-sm text-slate-400">Application logic, frameworks, and data.</p>
               </div>
             </div>
-
-            <h3 class="mt-8 mb-5 flex items-center gap-2 text-lg font-bold">
-              <i data-lucide="container" class="h-5 w-5 text-green"></i>
-              DevOps &amp; Tools
-            </h3>
-            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <div class="card-hover glass rounded-xl p-4">
-                <div class="skill-icon mb-3"><i data-lucide="container" class="h-5 w-5"></i></div>
-                <p class="font-semibold">Docker</p>
-                <p class="mt-1 text-xs text-slate-500">Containerization</p>
+            <ul class="chip-grid">
+              <li class="chip"><span class="chip-icon">PHP</span><span>PHP</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="server" class="h-4 w-4"></i></span><span>Laravel</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="flame" class="h-4 w-4"></i></span><span>CodeIgniter 4</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="coffee" class="h-4 w-4"></i></span><span>Java</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="leaf" class="h-4 w-4"></i></span><span>Spring Boot</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="database" class="h-4 w-4"></i></span><span>MySQL</span></li>
+              <li class="chip"><span class="chip-icon">C</span><span>C</span></li>
+            </ul>
+          </div>
+          <div class="reveal glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center gap-4">
+              <div class="skill-icon shrink-0"><i data-lucide="pen-tool" class="h-5 w-5"></i></div>
+              <div>
+                <h3 class="text-xl">Design</h3>
+                <p class="mt-1 text-sm text-slate-400">From user insight to visual communication.</p>
               </div>
             </div>
+            <ul class="chip-grid">
+              <li class="chip"><span class="chip-icon"><i data-lucide="search" class="h-4 w-4"></i></span><span>UI/UX Research</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="panels-top-left" class="h-4 w-4"></i></span><span>UI/UX Design</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="brush" class="h-4 w-4"></i></span><span>Graphic Design</span></li>
+            </ul>
+          </div>
+          <div class="reveal glass rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center gap-4">
+              <div class="skill-icon shrink-0"><i data-lucide="wrench" class="h-5 w-5"></i></div>
+              <div>
+                <h3 class="text-xl">Tools</h3>
+                <p class="mt-1 text-sm text-slate-400">What I use to design and ship.</p>
+              </div>
+            </div>
+            <ul class="chip-grid">
+              <li class="chip"><span class="chip-icon">F</span><span>Figma</span></li>
+              <li class="chip"><span class="chip-icon">P</span><span>Penpot</span></li>
+              <li class="chip"><span class="chip-icon">Ai</span><span>Adobe Illustrator</span></li>
+              <li class="chip"><span class="chip-icon"><i data-lucide="container" class="h-4 w-4"></i></span><span>Docker</span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -870,7 +882,7 @@
 
 
     <!-- ================= PROJECTS ================= -->
-    <section id="projects" class="section-border">
+    <section id="projects">
       <div class="mx-auto max-w-7xl px-5 py-20 lg:px-10">
 
         <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
@@ -992,7 +1004,7 @@
 
 
     <!-- ================= EXPERIENCE & EDUCATION ================= -->
-    <section id="experience" class="section-border">
+    <section id="experience">
       <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:px-10">
 
         <!-- Kiri: diam (sticky) di layar besar -->
@@ -1078,7 +1090,7 @@
 
 
     <!-- ================= CONTACT ================= -->
-    <section id="contact" class="section-border relative overflow-hidden">
+    <section id="contact" class="relative overflow-hidden">
       <div class="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-green/5 blur-[100px]"></div>
 
       <div class="relative mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-2 lg:px-10">
@@ -1189,22 +1201,38 @@
 
 
   <!-- ================= FOOTER ================= -->
-  <footer class="bg-[#040b09] pb-16">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-8 sm:flex-row lg:px-10">
+  <footer class="pb-20 pt-12">
+    <div class="mx-auto max-w-7xl px-5 lg:px-10">
 
-      <a href="#home" class="flex items-center gap-3">
-        <span class="text-sm font-semibold">Muhamad Iqbal</span>
-      </a>
+      <div class="flex flex-wrap items-center justify-between gap-5 text-sm font-medium text-slate-400">
+        <nav class="flex flex-wrap gap-x-6 gap-y-3" aria-label="Footer">
+          <a href="#home" class="transition hover:text-green">Home</a>
+          <a href="#about" class="transition hover:text-green">About</a>
+          <a href="#skills" class="transition hover:text-green">Skills</a>
+          <a href="#projects" class="transition hover:text-green">Projects</a>
+          <a href="#experience" class="transition hover:text-green">Experience</a>
+          <a href="#contact" class="transition hover:text-green">Contact</a>
+        </nav>
+        <a href="#home" class="inline-flex items-center gap-2 transition hover:text-green">
+          Back to top <i data-lucide="arrow-up" class="h-4 w-4"></i>
+        </a>
+      </div>
 
-      <p class="text-center text-xs text-slate-500">
-        Designed & built with curiosity.
-        <span class="text-green">© <span id="year"></span> Muhamad Iqbal.</span>
-      </p>
+      <!-- Nama besar: otomatis selebar halaman -->
+      <svg class="footer-name" viewBox="0 0 1000 175" role="img" aria-label="Muhamad Iqbal">
+        <defs>
+          <linearGradient id="nameFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="15%" stop-color="#f1f5f4"/>
+            <stop offset="100%" stop-color="#f1f5f4" stop-opacity="0.06"/>
+          </linearGradient>
+        </defs>
+        <text x="500" y="135" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" fill="url(#nameFade)">Muhamad Iqbal</text>
+      </svg>
 
-      <a href="#home" aria-label="Back to top"
-         class="rounded-xl border border-white/10 p-3 text-green transition hover:border-green/50">
-        <i data-lucide="arrow-up" class="h-4 w-4"></i>
-      </a>
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© <span id="year"></span> Muhamad Iqbal. Designed &amp; built with curiosity.</p>
+        <p class="hidden sm:block">Press <kbd class="footer-key">`</kbd> for the terminal</p>
+      </div>
     </div>
   </footer>
 
@@ -1603,6 +1631,15 @@
     }
 
     termOpen.addEventListener("click", openTerminal);
+
+    // Tombol ` di keyboard membuka terminal
+    document.addEventListener("keydown", event => {
+      const typing = event.target.closest("input, textarea, select");
+      if (event.key === "`" && !typing && !event.ctrlKey && !event.metaKey) {
+        event.preventDefault();
+        openTerminal();
+      }
+    });
     terminal.querySelector(".term-close").addEventListener("click", closeTerminal);
     terminal.addEventListener("click", event => {
       if (event.target === terminal) closeTerminal();
