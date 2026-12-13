@@ -861,6 +861,18 @@
       }
     }
   </style>
+  <style>
+    /* ===== Animasi scroll di halaman View details ===== */
+    .fx { opacity: 0; transform: translateY(32px); filter: blur(6px);
+          transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), filter .7s ease; }
+    .fx-card { transform: translateY(48px) scale(.95); filter: none; }
+    @media (min-width: 768px) {
+      .fx-left { transform: translateX(-56px); }
+      .fx-right { transform: translateX(56px); }
+    }
+    .fx.in { opacity: 1; transform: none; filter: none; }
+    @media (prefers-reduced-motion: reduce) { .fx { opacity: 1; transform: none; filter: none; } }
+  </style>
 </head>
 
 <body>
@@ -2223,5 +2235,46 @@
     });
   </script>
 
+  <script>
+    // Animasi teks & card saat discroll, berlaku untuk semua halaman View details
+    // (termasuk project baru yang memakai struktur yang sama)
+    (function () {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("in");
+        });
+      }, { threshold: 0.08 });
+
+      const isGroup = el => el.style.display === "grid" || el.style.flexWrap === "wrap";
+
+      function animate(el, order, pair) {
+        if (isGroup(el)) {
+          const isPair = el.children.length === 2 && el.children[0].style.borderRadius !== "";
+          Array.from(el.children).forEach((child, i) => animate(child, i, isPair));
+          return;
+        }
+        const card = el.style.background || el.style.border || el.tagName === "FIGURE" || el.tagName === "IMG" || el.tagName === "LI";
+        el.classList.add("fx");
+        if (card) el.classList.add("fx-card");
+        if (pair) el.classList.add(order === 0 ? "fx-left" : "fx-right");
+        el.style.transitionDelay = Math.min(order * 90, 450) + "ms";
+        observer.observe(el);
+      }
+
+      // reset saat halaman ditutup, supaya animasi muncul lagi saat dibuka
+      window.addEventListener("hashchange", () => {
+        document.querySelectorAll('div[id^="case"][hidden] .fx').forEach(el => {
+          el.classList.remove("in");
+          observer.unobserve(el);
+          observer.observe(el);
+        });
+      });
+
+      document.querySelectorAll('div[id^="case"] section').forEach(section => {
+        if (section.style.background) animate(section, 0);
+        else Array.from(section.children).forEach(child => animate(child, 0));
+      });
+    })();
+  </script>
 </body>
 </html>
