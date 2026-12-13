@@ -818,6 +818,129 @@
     .timeline > article.reached:not(.current):not(:hover) { border-color: var(--border); box-shadow: none; }
     .timeline > article.current,
     .timeline > article:hover { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+
+    /* ===== Featured Projects ===== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .filter-btn {
+      border: 0;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #94a3b8;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .filter-btn:hover { color: var(--green); }
+    .filter-btn.active { background: var(--green); color: var(--bg); font-weight: 700; }
+
+    .featured-cover {
+      position: relative;
+      min-height: 460px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0d2b20, #06100e);
+    }
+
+    #projects article.project-card > .featured-cover,
+    #projects article.project-card > .soon-cover { border-radius: 14px; }
+
+    .featured-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .project-card:hover .featured-cover img { transform: scale(1.03); }
+
+    .featured-info {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 18px;
+      padding: 32px;
+      background: linear-gradient(90deg, rgba(6,16,14,.94) 0%, rgba(6,16,14,.7) 32%, transparent 62%);
+    }
+
+    @media (max-width: 767px) {
+      .featured-cover { min-height: 340px; }
+      .featured-info {
+        justify-content: flex-end;
+        padding: 22px;
+        background: linear-gradient(0deg, rgba(6,16,14,.96) 0%, rgba(6,16,14,.6) 50%, transparent 85%);
+      }
+    }
+
+    .soon-cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 210px;
+      text-align: center;
+      background:
+        radial-gradient(rgba(66,245,161,.12) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(135deg, #0c1e18, #081411);
+    }
+    /* ===== Halaman studi kasus ===== */
+    .cs-wrap { max-width: 72rem; margin: 0 auto; padding: 120px 20px 40px; }
+    .cs-head { text-align: center; max-width: 56rem; margin: 0 auto; }
+    .cs-crumb { display: inline-block; padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: #93a9a1; }
+    .cs-crumb a:hover { color: var(--green); }
+    .cs-title { margin: 28px 0 0; font-size: clamp(2.2rem, 7vw, 4.75rem); line-height: 1.08; }
+    .cs-lead { max-width: 38rem; margin: 24px auto 0; font-size: 17px; line-height: 1.75; color: #93a9a1; }
+
+    .cs-meta { display: grid; grid-template-columns: repeat(4, 1fr); margin: 40px 0 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
+    .cs-meta div { padding: 16px 20px; }
+    .cs-meta div + div { border-left: 1px solid var(--border); }
+    .cs-meta dt { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #64807a; }
+    .cs-meta dd { margin: 6px 0 0; font-size: 14px; font-weight: 700; }
+
+    .cs-cover { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 20px; }
+
+    .cs-body { display: grid; grid-template-columns: 240px 1fr; gap: 56px; margin-top: 72px; }
+    .cs-side { align-self: start; position: sticky; top: 100px; }
+    .cs-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+    .cs-tags li { padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: #b5c4be; }
+    .cs-side a { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 11px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+
+    .cs-section { padding-bottom: 56px; }
+    .cs-section h2 { margin: 0 0 20px; font-size: clamp(1.7rem, 4vw, 2.25rem); }
+    .cs-section h2 em { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: 0; font-size: 1.12em; color: var(--green); }
+    .cs-section p, .cs-section li { line-height: 1.8; color: #a9bbb4; }
+    .cs-section ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .cs-section li { position: relative; padding-left: 26px; }
+    .cs-section li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+    .cs-section li strong { color: #f1f5f4; }
+
+    .cs-gallery { display: grid; gap: 16px; }
+    .cs-shot { display: grid; place-items: center; min-height: 260px; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: radial-gradient(rgba(66,245,161,.12) 1px, transparent 1px) 0 0 / 22px 22px, #0a1714; }
+    .cs-shot img { display: block; width: 100%; height: auto; }
+    .cs-shot span { font-size: 14px; color: #64807a; }
+    .cs-shot.filled { min-height: 0; }
+    .cs-figure { margin: 0 0 12px; }
+    .cs-figure figcaption { margin-top: 10px; text-align: center; font-size: 13px; color: #93a9a1; }
+
+    @media (max-width: 860px) {
+      .cs-body { grid-template-columns: 1fr; gap: 36px; margin-top: 48px; }
+      .cs-side { position: static; }
+      .cs-meta { grid-template-columns: 1fr 1fr; }
+      .cs-meta div:nth-child(3) { border-left: 0; }
+      .cs-meta div:nth-child(n+3) { border-top: 1px solid var(--border); }
+    }
   </style>
 </head>
 
@@ -1083,116 +1206,74 @@
     <section id="projects">
       <div class="mx-auto max-w-7xl px-5 py-20 lg:px-10">
 
-        <div class="reveal mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div class="reveal mb-8 flex flex-wrap items-end justify-between gap-5">
           <div>
             <p class="mb-3 text-sm font-bold tracking-[.2em] text-green">03 / SELECTED WORKS</p>
             <h2 class="text-4xl font-bold">Featured <span class="gradient-text">Projects.</span></h2>
-            <p class="mt-4 max-w-xl leading-7 text-slate-400">Design and development projects that reflect my learning, exploration, and applied skills.</p>
+            <a href="https://github.com/MuhamadIqbal-web" target="_blank" rel="noopener noreferrer"
+              class="mt-3 inline-block text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-green">View more</a>
           </div>
-          <span class="text-sm text-slate-500">03 Projects / Case Studies</span>
+          <div class="filter-bar glass" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="ecommerce" aria-pressed="false">E-Commerce</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Apps</button>
+            <button type="button" class="filter-btn" data-filter="uiux" aria-pressed="false">UI/UX Design</button>
+            <button type="button" class="filter-btn" data-filter="graphic" aria-pressed="false">Graphic Design</button>
+          </div>
         </div>
 
-        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-5 md:grid-cols-6">
 
-          <!-- Project 1 -->
-          <article class="card-hover reveal glass overflow-hidden rounded-2xl">
-            <div class="relative h-52 overflow-hidden bg-[#0d2b20]">
-              <img
-                src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80"
-                alt="Devices illustrating the Droop app design"
-                class="h-full w-full object-cover opacity-80 transition duration-500 hover:scale-105"
-                loading="lazy"
-              >
-              <span class="absolute left-4 top-4 rounded-full border border-green/30 bg-[#06100e]/90 px-3 py-1 text-xs font-semibold text-green">
-                UI/UX DESIGN
-              </span>
-            </div>
-
-            <div class="p-6">
-              <p class="text-xs font-semibold uppercase tracking-wider text-green">Product Design</p>
-              <h3 class="mt-2 text-xl font-bold">User Interface & User Experience</h3>
-              <p class="mt-3 text-sm leading-6 text-slate-400">Designing the private chat experience on an anonymous social platform, including Chat Request State and Conversation Context.</p>
-
-              <div class="mt-5 flex flex-wrap gap-2">
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">User Flow</span>
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">Wireframe</span>
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">Penpot</span>
+          <!-- Project utama -->
+          <article class="project-card reveal glass rounded-2xl md:col-span-6" data-category="ecommerce">
+            <div class="featured-cover">
+              <img src="images/Cover%20Brawchandise.png" alt="Brawchandise project cover"
+                onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Cover%20Brawchandise.png'}else{this.remove()}">
+              <div class="featured-info">
+                <span class="rounded-full bg-green px-4 py-2 text-xs font-bold text-[#06100e]">E-Commerce</span>
+                <h3 class="text-3xl sm:text-5xl">Brawchandise</h3>
+                <p class="max-w-sm text-sm leading-6 text-slate-300">A Laravel e-commerce app selling Universitas Brawijaya merchandise, from T-shirts, hoodies, and caps to tote bags and tumblers.</p>
+                <a href="#brawchandise" class="project-detail flex items-center gap-2 text-sm font-bold">
+                  View details <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
               </div>
-
-              <button type="button"
-                class="project-detail mt-6 flex items-center gap-2 text-sm font-bold text-green hover:gap-3"
-                data-title="User Interface & User Experience"
-                data-desc="Project focus: designing the chat request state, accept and decline flows, conversation origin context, and education about public and private identity. The process covered user research, competitive research, user flows, wireframes, UI design, and iteration based on reviews.">
-                View case study <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-              </button>
             </div>
           </article>
 
-          <!-- Project 2 -->
-          <article class="card-hover reveal glass overflow-hidden rounded-2xl">
-            <div class="relative h-52 overflow-hidden bg-[#17261d]">
-              <img
-                src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80"
-                alt="Creative visual exploration"
-                class="h-full w-full object-cover opacity-80 transition duration-500 hover:scale-105"
-                loading="lazy"
-              >
-              <span class="absolute left-4 top-4 rounded-full border border-green/30 bg-[#06100e]/90 px-3 py-1 text-xs font-semibold text-green">
-                GRAPHIC DESIGN
-              </span>
-            </div>
-
-            <div class="p-6">
-              <p class="text-xs font-semibold uppercase tracking-wider text-green">Visual Communication</p>
-              <h3 class="mt-2 text-xl font-bold">Social Media & Visual Design</h3>
-              <p class="mt-3 text-sm leading-6 text-slate-400">Graphic design and social media content exploration focused on composition, typography, color, and visual consistency.</p>
-
-              <div class="mt-5 flex flex-wrap gap-2">
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">Graphic Design</span>
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">Social Media</span>
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">Visual</span>
-              </div>
-
-              <button type="button"
-                class="project-detail mt-6 flex items-center gap-2 text-sm font-bold text-green hover:gap-3"
-                data-title="Social Media & Visual Design"
-                data-desc="This project develops a strong visual identity and a dynamic social media strategy to increase audience engagement and extend brand reach. Through attractive, consistent, and relevant graphic content, it aims to communicate key messages creatively while building a loyal digital community across major platforms.">
-                View details <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-              </button>
+          <!-- Dummy: ganti saat project berikutnya sudah siap -->
+          <article class="project-card reveal glass rounded-2xl md:col-span-2" data-category="web">
+            <div class="soon-cover">
+              <i data-lucide="monitor" class="h-7 w-7 text-green"></i>
+              <p class="text-xs font-semibold uppercase tracking-wider text-green">Web Apps</p>
+              <h3 class="text-xl">Coming Soon</h3>
             </div>
           </article>
-
-          <!-- Project 3 -->
-          <article class="card-hover reveal glass overflow-hidden rounded-2xl">
-            <div class="relative h-52 overflow-hidden bg-[#10241d]">
-              <img
-                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80"
-                alt="Programming code on a computer screen"
-                class="h-full w-full object-cover opacity-80 transition duration-500 hover:scale-105"
-                loading="lazy"
-              >
-              <span class="absolute left-4 top-4 rounded-full border border-green/30 bg-[#06100e]/90 px-3 py-1 text-xs font-semibold text-green">
-                DEVELOPMENT
-              </span>
+          <article class="project-card reveal glass rounded-2xl md:col-span-2" data-category="uiux">
+            <div class="soon-cover">
+              <i data-lucide="panels-top-left" class="h-7 w-7 text-green"></i>
+              <p class="text-xs font-semibold uppercase tracking-wider text-green">UI/UX Design</p>
+              <h3 class="text-xl">Coming Soon</h3>
             </div>
-
-            <div class="p-6">
-              <p class="text-xs font-semibold uppercase tracking-wider text-green">Web Development</p>
-              <h3 class="mt-2 text-xl font-bold">Web & Programming Projects</h3>
-              <p class="mt-3 text-sm leading-6 text-slate-400">Programming and website projects to practice program logic, interface structure, and data management.</p>
-
-              <div class="mt-5 flex flex-wrap gap-2">
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">HTML</span>
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">CSS</span>
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">TypeScript</span>
-                <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-400">PHP</span>
-              </div>
-
-              <a href="https://github.com/MuhamadIqbal-web"
-                target="_blank" rel="noopener noreferrer"
-                class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-green hover:gap-3">
-                Visit GitHub <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
-              </a>
+          </article>
+          <article class="project-card reveal glass rounded-2xl md:col-span-2" data-category="graphic">
+            <div class="soon-cover">
+              <i data-lucide="palette" class="h-7 w-7 text-green"></i>
+              <p class="text-xs font-semibold uppercase tracking-wider text-green">Graphic Design</p>
+              <h3 class="text-xl">Coming Soon</h3>
+            </div>
+          </article>
+          <article class="project-card reveal glass rounded-2xl md:col-span-3" data-category="web">
+            <div class="soon-cover">
+              <i data-lucide="code-2" class="h-7 w-7 text-green"></i>
+              <p class="text-xs font-semibold uppercase tracking-wider text-green">Web Apps</p>
+              <h3 class="text-xl">Coming Soon</h3>
+            </div>
+          </article>
+          <article class="project-card reveal glass rounded-2xl md:col-span-3" data-category="uiux">
+            <div class="soon-cover">
+              <i data-lucide="smartphone" class="h-7 w-7 text-green"></i>
+              <p class="text-xs font-semibold uppercase tracking-wider text-green">UI/UX Design</p>
+              <h3 class="text-xl">Coming Soon</h3>
             </div>
           </article>
 
@@ -1413,6 +1494,142 @@
   </main>
 
 
+  <!-- ================= STUDI KASUS BRAWCHANDISE ================= -->
+  <div id="caseView" class="cs-wrap" hidden>
+    <div class="cs-head">
+      <p class="cs-crumb"><a href="#home">Home</a> / <a href="#projects">Projects</a> / Brawchandise</p>
+      <h1 class="cs-title">Brawchandise: University Merchandise Store</h1>
+      <p class="cs-lead">A Laravel e-commerce app selling Universitas Brawijaya merchandise, from T-shirts, hoodies, and caps to tote bags and tumblers.</p>
+    </div>
+
+    <dl class="cs-meta">
+      <div><dt>Role</dt><dd>Designer &amp; Developer</dd></div>
+      <div><dt>Product</dt><dd>UB Merchandise Store</dd></div>
+      <div><dt>Type</dt><dd>E-Commerce Web App</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+    </dl>
+
+    <img class="cs-cover" src="images/Cover%20Brawchandise.png" alt="Brawchandise project cover"
+      onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Cover%20Brawchandise.png'}else{this.remove()}">
+
+    <div class="cs-body">
+      <aside class="cs-side">
+        <ul class="cs-tags">
+          <li>E-Commerce</li><li>Web App</li><li>Laravel</li><li>PHP</li><li>MySQL</li><li>UI/UX</li>
+        </ul>
+        <a class="btn-primary" href="https://github.com/MuhamadIqbal-web" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+        <a class="btn-outline" href="#projects">← Back to projects</a>
+      </aside>
+
+      <div>
+        <section class="cs-section">
+          <h2>Overview</h2>
+          <p>Brawchandise is an online merchandise store for Universitas Brawijaya students, alumni, and the wider UB family. Users can browse the catalog, search products by name, filter by category, add items to the cart, and track their orders. The interface uses shades of blue and carries the #KitaSatuBrawijaya spirit.</p>
+        </section>
+
+        <section class="cs-section">
+          <h2>The <em>challenges</em></h2>
+          <ul>
+            <li>Showing a wide range of products without leaving users unsure where to look.</li>
+            <li>Giving clear stock availability so users don't pick items that are sold out.</li>
+            <li>Keeping the shopping flow short, from finding a product to tracking the order.</li>
+            <li>Building a visual identity that feels distinctly Brawijaya while staying clean and modern.</li>
+          </ul>
+        </section>
+
+        <section class="cs-section">
+          <h2>The <em>solutions</em></h2>
+          <ul>
+            <li><strong>Category-based navigation:</strong> five categories (T-Shirts &amp; Shirts, Jackets &amp; Hoodies, Caps, Totes &amp; Bags, Mugs &amp; Tumblers) appear on the home page and as filters in the catalog.</li>
+            <li><strong>Product search:</strong> a search field in the navbar and on the catalog page.</li>
+            <li><strong>Visual stock status:</strong> sold-out products get a "Sold out" label and a dimmed add button.</li>
+            <li><strong>Quick shopping:</strong> a "+" button on product cards, a cart counter in the navbar, and a Track Order menu.</li>
+            <li><strong>Consistent design:</strong> a blue palette, uniform product cards, and a hero section that puts products up front.</li>
+            <li><strong>Laravel</strong> as the foundation of the application.</li>
+          </ul>
+        </section>
+
+        <section class="cs-section">
+          <h2>The <em>outcomes</em></h2>
+          <ul>
+            <li>An online store with a home page, catalog, search, category filters, cart, and order tracking in one application.</li>
+            <li>Products are easier to find through categories and search.</li>
+            <li>A tidy interface that stays consistent with the identity of Universitas Brawijaya.</li>
+          </ul>
+        </section>
+
+        <section class="cs-section">
+          <h2>Gallery</h2>
+          <div class="cs-gallery">
+            <figure class="cs-figure">
+              <div class="cs-shot">
+                <span>Home page: image not found</span>
+                <img src="images/Brawchandise%2001%20Beranda.png" alt="Brawchandise home page" loading="lazy"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
+                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2001%20Beranda.png'}else{this.remove()}">
+              </div>
+              <figcaption>Home page</figcaption>
+            </figure>
+            <figure class="cs-figure">
+              <div class="cs-shot">
+                <span>Catalog: image not found</span>
+                <img src="images/Brawchandise%2002%20Katalog.png" alt="Brawchandise catalog" loading="lazy"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
+                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2002%20Katalog.png'}else{this.remove()}">
+              </div>
+              <figcaption>Catalog</figcaption>
+            </figure>
+            <figure class="cs-figure">
+              <div class="cs-shot">
+                <span>Product detail: image not found</span>
+                <img src="images/Brawchandise%2003%20Detail%20Produk.png" alt="Brawchandise product detail" loading="lazy"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
+                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2003%20Detail%20Produk.png'}else{this.remove()}">
+              </div>
+              <figcaption>Product detail</figcaption>
+            </figure>
+            <figure class="cs-figure">
+              <div class="cs-shot">
+                <span>Cart and login: image not found</span>
+                <img src="images/Brawchandise%2004%20Keranjang%20dan%20Login.png" alt="Brawchandise cart and login" loading="lazy"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
+                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2004%20Keranjang%20dan%20Login.png'}else{this.remove()}">
+              </div>
+              <figcaption>Cart and login</figcaption>
+            </figure>
+            <figure class="cs-figure">
+              <div class="cs-shot">
+                <span>Checkout: image not found</span>
+                <img src="images/Brawchandise%2005%20Checkout.png" alt="Brawchandise checkout" loading="lazy"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
+                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2005%20Checkout.png'}else{this.remove()}">
+              </div>
+              <figcaption>Checkout</figcaption>
+            </figure>
+            <figure class="cs-figure">
+              <div class="cs-shot">
+                <span>Admin dashboard: image not found</span>
+                <img src="images/Brawchandise%2006%20Dashboard%20Admin.png" alt="Brawchandise admin dashboard" loading="lazy"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
+                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2006%20Dashboard%20Admin.png'}else{this.remove()}">
+              </div>
+              <figcaption>Admin dashboard</figcaption>
+            </figure>
+            <figure class="cs-figure">
+              <div class="cs-shot">
+                <span>Product management: image not found</span>
+                <img src="images/Brawchandise%2007%20Kelola%20Produk.png" alt="Brawchandise product management" loading="lazy"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
+                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2007%20Kelola%20Produk.png'}else{this.remove()}">
+              </div>
+              <figcaption>Product management</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= FOOTER ================= -->
   <footer class="pb-20 pt-12">
     <div class="mx-auto max-w-7xl px-5 lg:px-10">
@@ -1426,7 +1643,7 @@
           <a href="#experience" class="transition hover:text-green">Experience</a>
           <a href="#contact" class="transition hover:text-green">Contact</a>
         </nav>
-        <a href="#home" class="inline-flex items-center gap-2 transition hover:text-green">
+        <a id="backTop" href="#home" class="inline-flex items-center gap-2 transition hover:text-green">
           Back to top <i data-lucide="arrow-up" class="h-4 w-4"></i>
         </a>
       </div>
@@ -1579,8 +1796,9 @@
     const navLinks = document.querySelectorAll(".nav-link");
 
     function updateActiveLink() {
-      let current = sections[0].id;
-      sections.forEach(section => {
+      const inCase = location.hash === "#brawchandise";
+      let current = inCase ? "projects" : sections[0].id;
+      if (!inCase) sections.forEach(section => {
         if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section.id;
       });
       navLinks.forEach(link => {
@@ -1676,6 +1894,22 @@
       revealObserver.observe(element);
     });
 
+    // Filter Featured Projects
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(other => {
+          const selected = other === button;
+          other.classList.toggle("active", selected);
+          other.setAttribute("aria-pressed", String(selected));
+        });
+        document.querySelectorAll(".project-card").forEach(card => {
+          card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
+        });
+      });
+    });
+
     // Project detail modal
     const modal = document.getElementById("projectModal");
     const modalTitle = document.getElementById("modalTitle");
@@ -1686,7 +1920,7 @@
       modal.classList.remove("flex");
     }
 
-    document.querySelectorAll(".project-detail").forEach(button => {
+    document.querySelectorAll("button.project-detail").forEach(button => {
       button.addEventListener("click", () => {
         modalTitle.textContent = button.dataset.title;
         modalDescription.textContent = button.dataset.desc;
@@ -1745,9 +1979,8 @@
         "tools   Docker, Git, GitHub, phpMyAdmin"
       ],
       projects: [
-        "1. User Interface & User Experience",
-        "2. Social Media & Visual Design",
-        "3. Web & Programming Projects",
+        "1. Brawchandise (E-Commerce, Laravel)",
+        "More projects coming soon.",
         "",
         "Type 'open 1' to see the details."
       ],
@@ -1827,16 +2060,11 @@
 
     function openProject(number) {
       const buttons = document.querySelectorAll(".project-detail");
-      if (number === "1" || number === "2") {
-        closeTerminal();
-        document.getElementById("projects").scrollIntoView();
-        buttons[number - 1].click();
-      } else if (number === "3") {
-        printLine(["opening   ", "GitHub", "https://github.com/MuhamadIqbal-web"]);
-        window.open("https://github.com/MuhamadIqbal-web", "_blank", "noopener");
-      } else {
-        printLine("usage: open <1-3>");
-      }
+      const button = buttons[Number(number) - 1];
+      if (!button) return printLine(buttons.length ? `usage: open <1-${buttons.length}>` : "No projects to open yet.");
+      closeTerminal();
+      document.getElementById("projects").scrollIntoView();
+      button.click();
     }
 
     function openTerminal() {
@@ -1937,6 +2165,37 @@
         card.style.setProperty("--ry", "0deg");
       });
     })();
+
+    // Pindah antara halaman utama dan studi kasus (berdasarkan alamat #)
+    const mainView = document.querySelector("main");
+    const caseView = document.getElementById("caseView");
+    const homeTitle = document.title;
+
+    function showView() {
+      const inCase = location.hash === "#brawchandise";
+      const leavingCase = !inCase && !caseView.hidden;
+      mainView.hidden = inCase;
+      caseView.hidden = !inCase;
+      document.title = inCase ? "Brawchandise Case Study | Muhamad Iqbal" : homeTitle;
+
+      if (inCase) window.scrollTo({ top: 0, behavior: "instant" });
+      else if (leavingCase) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView({ behavior: "instant" });
+        else window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      updateActiveLink();
+    }
+
+    window.addEventListener("hashchange", showView);
+    showView();
+
+    // "Back to top" di studi kasus tetap di halaman yang sama
+    document.getElementById("backTop").addEventListener("click", event => {
+      if (caseView.hidden) return;
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+    });
   </script>
 
 </body>
