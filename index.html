@@ -820,27 +820,6 @@
     .timeline > article:hover { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
 
     /* ===== Featured Projects ===== */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 14px;
-    }
-
-    .filter-btn {
-      border: 0;
-      background: transparent;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      color: #94a3b8;
-      transition: background .2s ease, color .2s ease;
-    }
-
-    .filter-btn:hover { color: var(--green); }
-    .filter-btn.active { background: var(--green); color: var(--bg); font-weight: 700; }
-
     .featured-cover {
       position: relative;
       min-height: 460px;
@@ -848,8 +827,7 @@
       background: linear-gradient(135deg, #0d2b20, #06100e);
     }
 
-    #projects article.project-card > .featured-cover,
-    #projects article.project-card > .soon-cover { border-radius: 14px; }
+    #projects article.project-card > .featured-cover { border-radius: 14px; }
 
     .featured-cover img {
       position: absolute;
@@ -881,65 +859,6 @@
         padding: 22px;
         background: linear-gradient(0deg, rgba(6,16,14,.96) 0%, rgba(6,16,14,.6) 50%, transparent 85%);
       }
-    }
-
-    .soon-cover {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 210px;
-      text-align: center;
-      background:
-        radial-gradient(rgba(66,245,161,.12) 1px, transparent 1px) 0 0 / 22px 22px,
-        linear-gradient(135deg, #0c1e18, #081411);
-    }
-    /* ===== Halaman studi kasus ===== */
-    .cs-wrap { max-width: 72rem; margin: 0 auto; padding: 120px 20px 40px; }
-    .cs-head { text-align: center; max-width: 56rem; margin: 0 auto; }
-    .cs-crumb { display: inline-block; padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: #93a9a1; }
-    .cs-crumb a:hover { color: var(--green); }
-    .cs-title { margin: 28px 0 0; font-size: clamp(2.2rem, 7vw, 4.75rem); line-height: 1.08; }
-    .cs-lead { max-width: 38rem; margin: 24px auto 0; font-size: 17px; line-height: 1.75; color: #93a9a1; }
-
-    .cs-meta { display: grid; grid-template-columns: repeat(4, 1fr); margin: 40px 0 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); }
-    .cs-meta div { padding: 16px 20px; }
-    .cs-meta div + div { border-left: 1px solid var(--border); }
-    .cs-meta dt { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #64807a; }
-    .cs-meta dd { margin: 6px 0 0; font-size: 14px; font-weight: 700; }
-
-    .cs-cover { display: block; width: 100%; height: auto; margin-top: 28px; border-radius: 20px; }
-
-    .cs-body { display: grid; grid-template-columns: 240px 1fr; gap: 56px; margin-top: 72px; }
-    .cs-side { align-self: start; position: sticky; top: 100px; }
-    .cs-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
-    .cs-tags li { padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: #b5c4be; }
-    .cs-side a { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; padding: 11px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; }
-
-    .cs-section { padding-bottom: 56px; }
-    .cs-section h2 { margin: 0 0 20px; font-size: clamp(1.7rem, 4vw, 2.25rem); }
-    .cs-section h2 em { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: 0; font-size: 1.12em; color: var(--green); }
-    .cs-section p, .cs-section li { line-height: 1.8; color: #a9bbb4; }
-    .cs-section ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-    .cs-section li { position: relative; padding-left: 26px; }
-    .cs-section li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
-    .cs-section li strong { color: #f1f5f4; }
-
-    .cs-gallery { display: grid; gap: 16px; }
-    .cs-shot { display: grid; place-items: center; min-height: 260px; overflow: hidden; border-radius: 16px; border: 1px solid var(--border); background: radial-gradient(rgba(66,245,161,.12) 1px, transparent 1px) 0 0 / 22px 22px, #0a1714; }
-    .cs-shot img { display: block; width: 100%; height: auto; }
-    .cs-shot span { font-size: 14px; color: #64807a; }
-    .cs-shot.filled { min-height: 0; }
-    .cs-figure { margin: 0 0 12px; }
-    .cs-figure figcaption { margin-top: 10px; text-align: center; font-size: 13px; color: #93a9a1; }
-
-    @media (max-width: 860px) {
-      .cs-body { grid-template-columns: 1fr; gap: 36px; margin-top: 48px; }
-      .cs-side { position: static; }
-      .cs-meta { grid-template-columns: 1fr 1fr; }
-      .cs-meta div:nth-child(3) { border-left: 0; }
-      .cs-meta div:nth-child(n+3) { border-top: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -1213,13 +1132,6 @@
             <a href="https://github.com/MuhamadIqbal-web" target="_blank" rel="noopener noreferrer"
               class="mt-3 inline-block text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-green">View more</a>
           </div>
-          <div class="filter-bar glass" role="group" aria-label="Filter projects">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="ecommerce" aria-pressed="false">E-Commerce</button>
-            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Apps</button>
-            <button type="button" class="filter-btn" data-filter="uiux" aria-pressed="false">UI/UX Design</button>
-            <button type="button" class="filter-btn" data-filter="graphic" aria-pressed="false">Graphic Design</button>
-          </div>
         </div>
 
         <div class="grid gap-5 md:grid-cols-6">
@@ -1240,40 +1152,18 @@
             </div>
           </article>
 
-          <!-- Dummy: ganti saat project berikutnya sudah siap -->
-          <article class="project-card reveal glass rounded-2xl md:col-span-2" data-category="web">
-            <div class="soon-cover">
-              <i data-lucide="monitor" class="h-7 w-7 text-green"></i>
-              <p class="text-xs font-semibold uppercase tracking-wider text-green">Web Apps</p>
-              <h3 class="text-xl">Coming Soon</h3>
-            </div>
-          </article>
-          <article class="project-card reveal glass rounded-2xl md:col-span-2" data-category="uiux">
-            <div class="soon-cover">
-              <i data-lucide="panels-top-left" class="h-7 w-7 text-green"></i>
-              <p class="text-xs font-semibold uppercase tracking-wider text-green">UI/UX Design</p>
-              <h3 class="text-xl">Coming Soon</h3>
-            </div>
-          </article>
-          <article class="project-card reveal glass rounded-2xl md:col-span-2" data-category="graphic">
-            <div class="soon-cover">
-              <i data-lucide="palette" class="h-7 w-7 text-green"></i>
-              <p class="text-xs font-semibold uppercase tracking-wider text-green">Graphic Design</p>
-              <h3 class="text-xl">Coming Soon</h3>
-            </div>
-          </article>
-          <article class="project-card reveal glass rounded-2xl md:col-span-3" data-category="web">
-            <div class="soon-cover">
-              <i data-lucide="code-2" class="h-7 w-7 text-green"></i>
-              <p class="text-xs font-semibold uppercase tracking-wider text-green">Web Apps</p>
-              <h3 class="text-xl">Coming Soon</h3>
-            </div>
-          </article>
-          <article class="project-card reveal glass rounded-2xl md:col-span-3" data-category="uiux">
-            <div class="soon-cover">
-              <i data-lucide="smartphone" class="h-7 w-7 text-green"></i>
-              <p class="text-xs font-semibold uppercase tracking-wider text-green">UI/UX Design</p>
-              <h3 class="text-xl">Coming Soon</h3>
+          <!-- Project FlashBank -->
+          <article class="project-card reveal glass rounded-2xl md:col-span-6" data-category="uiux">
+            <div class="featured-cover">
+              <img src="images/UI_UX_FLASH_BANK/FlashBank%20Cover%20B.png" alt="FlashBank project cover" loading="lazy" onerror="this.remove()">
+              <div class="featured-info">
+                <span class="rounded-full bg-green px-4 py-2 text-xs font-bold text-[#06100e]">UI/UX Design</span>
+                <h3 class="text-3xl sm:text-5xl">FlashBank</h3>
+                <p class="max-w-sm text-sm leading-6 text-slate-300">Design and prototype of a flight-themed mobile banking app, with quick access to QRIS, transfers, and card management.</p>
+                <a href="#flashbank" class="project-detail flex items-center gap-2 text-sm font-bold">
+                  View details <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
+              </div>
             </div>
           </article>
 
@@ -1495,137 +1385,192 @@
 
 
   <!-- ================= STUDI KASUS BRAWCHANDISE ================= -->
-  <div id="caseView" class="cs-wrap" hidden>
-    <div class="cs-head">
-      <p class="cs-crumb"><a href="#home">Home</a> / <a href="#projects">Projects</a> / Brawchandise</p>
-      <h1 class="cs-title">Brawchandise: University Merchandise Store</h1>
-      <p class="cs-lead">A Laravel e-commerce app selling Universitas Brawijaya merchandise, from T-shirts, hoodies, and caps to tote bags and tumblers.</p>
+  <div id="caseView" hidden>
+    <div style="padding: 112px 20px 24px">
+      <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 112px">
+
+<section style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px">
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 16px">
+<span style="color: #42f5a1; font-size: 13px; font-weight: 700; letter-spacing: 0.2em">CASE STUDY · E-COMMERCE</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 104px; line-height: 1; letter-spacing: -0.04em; font-size: clamp(48px, 11vw, 112px)">Brawchandise<span style="color: #42f5a1">.</span></h1>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #a9bbb4">A Laravel e-commerce app selling Universitas Brawijaya merchandise, from T-shirts, hoodies, and caps to tote bags and tumblers.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://github.com/MuhamadIqbal-web" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold">Visit GitHub ↗</a>
+<a href="#projects" class="btn-outline inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold">← Back to projects</a>
+</div>
+</div>
+</div>
+<img src="images/Cover%20Brawchandise.png" alt="Brawchandise cover" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 24px" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Cover%20Brawchandise.png'}else{this.replaceWith('Brawchandise cover: image not found')}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-bottom: 1px solid #1c2c27; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #7f9a91">Role</span><strong>Designer &amp; Developer</strong></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #7f9a91">Stack</span><strong>Laravel · PHP · MySQL</strong></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #7f9a91">Type</span><strong>Web App</strong></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #7f9a91">Year</span><strong>2026</strong></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.3; letter-spacing: -0.02em">An online store for UB students, alumni, and family, carrying the <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 44px; color: #42f5a1">#KitaSatuBrawijaya</span> spirit.</h2>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.8; color: #a9bbb4">Users can browse the catalog, search products by name, filter by category, add items to the cart, and track their orders. The interface uses shades of blue.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">T-Shirts &amp; Shirts</span>
+<span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Jackets &amp; Hoodies</span>
+<span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Caps</span>
+<span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Totes &amp; Bags</span>
+<span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Mugs &amp; Tumblers</span>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px">Challenges, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #42f5a1">and how I solved them</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 360px; background: #0a1714; border-radius: 20px; padding: 28px; color: #a9bbb4; line-height: 1.7">Showing a wide range of products without leaving users unsure where to look.</div>
+<div style="flex: 1 1 360px; border: 1px solid #2b4a40; border-radius: 20px; padding: 28px; line-height: 1.7"><strong style="color: #42f5a1">Category navigation and search.</strong> Five categories on the home page and catalog, plus a search field in the navbar.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 360px; background: #0a1714; border-radius: 20px; padding: 28px; color: #a9bbb4; line-height: 1.7">Giving clear stock availability so users don't pick items that are sold out.</div>
+<div style="flex: 1 1 360px; border: 1px solid #2b4a40; border-radius: 20px; padding: 28px; line-height: 1.7"><strong style="color: #42f5a1">Visual stock status.</strong> Sold-out products get a "Sold out" label and a dimmed add button.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 360px; background: #0a1714; border-radius: 20px; padding: 28px; color: #a9bbb4; line-height: 1.7">Keeping the shopping flow short, from finding a product to tracking the order.</div>
+<div style="flex: 1 1 360px; border: 1px solid #2b4a40; border-radius: 20px; padding: 28px; line-height: 1.7"><strong style="color: #42f5a1">Quick shopping.</strong> A "+" button on product cards, a cart counter in the navbar, and a Track Order menu.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 360px; background: #0a1714; border-radius: 20px; padding: 28px; color: #a9bbb4; line-height: 1.7">Building an identity that feels distinctly Brawijaya while staying clean and modern.</div>
+<div style="flex: 1 1 360px; border: 1px solid #2b4a40; border-radius: 20px; padding: 28px; line-height: 1.7"><strong style="color: #42f5a1">Consistent design.</strong> A blue palette, uniform product cards, and a hero that puts products up front.</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px">The shopping flow</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px">
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">01</span><strong style="font-size: 18px">Browse</strong><span style="color: #a9bbb4; font-size: 14px">Home and catalog</span></li>
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">02</span><strong style="font-size: 18px">Choose</strong><span style="color: #a9bbb4; font-size: 14px">Product detail</span></li>
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">03</span><strong style="font-size: 18px">Collect</strong><span style="color: #a9bbb4; font-size: 14px">Cart and login</span></li>
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">04</span><strong style="font-size: 18px">Order</strong><span style="color: #a9bbb4; font-size: 14px">Checkout</span></li>
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">05</span><strong style="font-size: 18px">Follow</strong><span style="color: #a9bbb4; font-size: 14px">Track order</span></li>
+</ol>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px">The screens</h2>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<a href="images/Brawchandise%2001%20Beranda.png" target="_blank" rel="noopener" aria-label="Open screenshot 01 Beranda" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/Brawchandise%2001%20Beranda.png" alt="Screenshot 01 Beranda" loading="lazy" style="display: block; width: 100%; height: auto" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2001%20Beranda.png'}else{this.replaceWith('Screenshot 01 Beranda: image not found')}"></a>
+<figcaption style="color: #a9bbb4; font-size: 14px">Home page</figcaption>
+</figure>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/Brawchandise%2002%20Katalog.png" target="_blank" rel="noopener" aria-label="Open screenshot 02 Katalog" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/Brawchandise%2002%20Katalog.png" alt="Screenshot 02 Katalog" loading="lazy" style="display: block; width: 100%; height: auto" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2002%20Katalog.png'}else{this.replaceWith('Screenshot 02 Katalog: image not found')}"></a><figcaption style="color: #a9bbb4; font-size: 14px">Catalog</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/Brawchandise%2003%20Detail%20Produk.png" target="_blank" rel="noopener" aria-label="Open screenshot 03 Detail Produk" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/Brawchandise%2003%20Detail%20Produk.png" alt="Screenshot 03 Detail Produk" loading="lazy" style="display: block; width: 100%; height: auto" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2003%20Detail%20Produk.png'}else{this.replaceWith('Screenshot 03 Detail Produk: image not found')}"></a><figcaption style="color: #a9bbb4; font-size: 14px">Product detail</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/Brawchandise%2004%20Keranjang%20dan%20Login.png" target="_blank" rel="noopener" aria-label="Open screenshot 04 Keranjang dan Login" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/Brawchandise%2004%20Keranjang%20dan%20Login.png" alt="Screenshot 04 Keranjang dan Login" loading="lazy" style="display: block; width: 100%; height: auto" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2004%20Keranjang%20dan%20Login.png'}else{this.replaceWith('Screenshot 04 Keranjang dan Login: image not found')}"></a><figcaption style="color: #a9bbb4; font-size: 14px">Cart and login</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/Brawchandise%2005%20Checkout.png" target="_blank" rel="noopener" aria-label="Open screenshot 05 Checkout" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/Brawchandise%2005%20Checkout.png" alt="Screenshot 05 Checkout" loading="lazy" style="display: block; width: 100%; height: auto" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2005%20Checkout.png'}else{this.replaceWith('Screenshot 05 Checkout: image not found')}"></a><figcaption style="color: #a9bbb4; font-size: 14px">Checkout</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/Brawchandise%2006%20Dashboard%20Admin.png" target="_blank" rel="noopener" aria-label="Open screenshot 06 Dashboard Admin" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/Brawchandise%2006%20Dashboard%20Admin.png" alt="Screenshot 06 Dashboard Admin" loading="lazy" style="display: block; width: 100%; height: auto" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2006%20Dashboard%20Admin.png'}else{this.replaceWith('Screenshot 06 Dashboard Admin: image not found')}"></a><figcaption style="color: #a9bbb4; font-size: 14px">Admin dashboard</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/Brawchandise%2007%20Kelola%20Produk.png" target="_blank" rel="noopener" aria-label="Open screenshot 07 Kelola Produk" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/Brawchandise%2007%20Kelola%20Produk.png" alt="Screenshot 07 Kelola Produk" loading="lazy" style="display: block; width: 100%; height: auto" onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2007%20Kelola%20Produk.png'}else{this.replaceWith('Screenshot 07 Kelola Produk: image not found')}"></a><figcaption style="color: #a9bbb4; font-size: 14px">Product management</figcaption></figure>
+</div>
+</section>
+
+<section style="background: #42f5a1; color: #06100e; border-radius: 32px; padding: 48px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px">The outcome</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; font-size: 17px; line-height: 1.6">
+<p style="margin: 0"><strong>One application</strong> with home, catalog, search, category filters, cart, and order tracking.</p>
+<p style="margin: 0"><strong>Easier discovery</strong> of products through categories and search.</p>
+<p style="margin: 0"><strong>A tidy interface</strong> that stays consistent with the Universitas Brawijaya identity.</p>
+</div>
+</section>
+
+      </div>
     </div>
+  </div>
 
-    <dl class="cs-meta">
-      <div><dt>Role</dt><dd>Designer &amp; Developer</dd></div>
-      <div><dt>Product</dt><dd>UB Merchandise Store</dd></div>
-      <div><dt>Type</dt><dd>E-Commerce Web App</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
-    </dl>
+  <!-- ================= STUDI KASUS FLASHBANK ================= -->
+  <div id="caseFlash" hidden>
+    <div style="padding: 112px 20px 24px">
+      <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 112px">
 
-    <img class="cs-cover" src="images/Cover%20Brawchandise.png" alt="Brawchandise project cover"
-      onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Cover%20Brawchandise.png'}else{this.remove()}">
+<section style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px">
+<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 16px">
+<span style="color: #42f5a1; font-size: 13px; font-weight: 700; letter-spacing: 0.2em">CASE STUDY · UI/UX DESIGN</span>
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; line-height: 1; letter-spacing: -0.04em; font-size: clamp(48px, 11vw, 112px)">FlashBank<span style="color: #42f5a1">.</span></h1>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #a9bbb4">Design and prototype of a flight-themed mobile banking app, with quick access to QRIS, transfers, and card management.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#projects" class="btn-outline inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold">← Back to projects</a>
+</div>
+</div>
+</div>
+<img src="images/UI_UX_FLASH_BANK/FlashBank%20Cover%20A.png" alt="FlashBank mobile banking cover" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 24px" onerror="this.remove()">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; border-bottom: 1px solid #1c2c27; padding-bottom: 32px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #7f9a91">Role</span><strong>UI/UX Designer</strong></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #7f9a91">Course</span><strong>Human-Computer Interaction</strong></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #7f9a91">Tool</span><strong>Figma</strong></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #7f9a91">Context</span><strong>CCIT FTUI, Semester 2</strong></div>
+</div>
+</section>
 
-    <div class="cs-body">
-      <aside class="cs-side">
-        <ul class="cs-tags">
-          <li>E-Commerce</li><li>Web App</li><li>Laravel</li><li>PHP</li><li>MySQL</li><li>UI/UX</li>
-        </ul>
-        <a class="btn-primary" href="https://github.com/MuhamadIqbal-web" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
-        <a class="btn-outline" href="#projects">← Back to projects</a>
-      </aside>
+<section style="display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.3">Mobile banking with a <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #42f5a1; font-size: 44px">flight</span> identity, built to feel fast and modern.</h2>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.8; color: #a9bbb4">FlashBank is a UI/UX design project for a mobile banking app. Its identity uses a lime color, airplane icons, and city building illustrations. The screens are connected into an interactive prototype in Figma.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Splash screen</span><span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Login</span><span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Home</span><span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Transfer</span><span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">QRIS</span><span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Profile</span><span style="border: 1px solid #2b4a40; border-radius: 999px; padding: 10px 20px">Settings</span>
+</div>
+</section>
 
-      <div>
-        <section class="cs-section">
-          <h2>Overview</h2>
-          <p>Brawchandise is an online merchandise store for Universitas Brawijaya students, alumni, and the wider UB family. Users can browse the catalog, search products by name, filter by category, add items to the cart, and track their orders. The interface uses shades of blue and carries the #KitaSatuBrawijaya spirit.</p>
-        </section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px">Challenges, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #42f5a1">and how I solved them</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 360px; background: #0a1714; border-radius: 20px; padding: 28px; color: #a9bbb4; line-height: 1.7">Fitting many banking features into navigation that stays simple.</div>
+<div style="flex: 1 1 360px; border: 1px solid #2b4a40; border-radius: 20px; padding: 28px; line-height: 1.7"><strong style="color: #42f5a1">Five-item bottom navigation,</strong> with the Scan QRIS button in the center where it is easy to reach.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 360px; background: #0a1714; border-radius: 20px; padding: 28px; color: #a9bbb4; line-height: 1.7">Making transactions fast without neglecting security.</div>
+<div style="flex: 1 1 360px; border: 1px solid #2b4a40; border-radius: 20px; padding: 28px; line-height: 1.7"><strong style="color: #42f5a1">QRIS from the first screen,</strong> without logging in first, backed by security controls: hidden balance, PIN and password changes, and a limit for transactions without a PIN.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 360px; background: #0a1714; border-radius: 20px; padding: 28px; color: #a9bbb4; line-height: 1.7">Keeping dozens of screens visually consistent.</div>
+<div style="flex: 1 1 360px; border: 1px solid #2b4a40; border-radius: 20px; padding: 28px; line-height: 1.7"><strong style="color: #42f5a1">A design system:</strong> typography, a color palette, and reusable components.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 360px; background: #0a1714; border-radius: 20px; padding: 28px; color: #a9bbb4; line-height: 1.7">Building an identity that stands apart from typical banking apps.</div>
+<div style="flex: 1 1 360px; border: 1px solid #2b4a40; border-radius: 20px; padding: 28px; line-height: 1.7"><strong style="color: #42f5a1">A flight theme and gamification:</strong> lime color, airplane icons, city illustrations, plus Flash Points, levels, and badges on the profile page.</div>
+</div>
+</section>
 
-        <section class="cs-section">
-          <h2>The <em>challenges</em></h2>
-          <ul>
-            <li>Showing a wide range of products without leaving users unsure where to look.</li>
-            <li>Giving clear stock availability so users don't pick items that are sold out.</li>
-            <li>Keeping the shopping flow short, from finding a product to tracking the order.</li>
-            <li>Building a visual identity that feels distinctly Brawijaya while staying clean and modern.</li>
-          </ul>
-        </section>
+<section style="display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px">The transfer flow</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px">
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">01</span><strong style="font-size: 18px">Open</strong><span style="color: #a9bbb4; font-size: 14px">Splash screen</span></li>
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">02</span><strong style="font-size: 18px">Sign in</strong><span style="color: #a9bbb4; font-size: 14px">Login</span></li>
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">03</span><strong style="font-size: 18px">Start</strong><span style="color: #a9bbb4; font-size: 14px">Home</span></li>
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">04</span><strong style="font-size: 18px">Pay</strong><span style="color: #a9bbb4; font-size: 14px">Transfer or QRIS</span></li>
+<li style="border-top: 3px solid #42f5a1; padding-top: 16px; display: flex; flex-direction: column; gap: 8px"><span style="color: #42f5a1; font-size: 13px; font-weight: 700">05</span><strong style="font-size: 18px">Done</strong><span style="color: #a9bbb4; font-size: 14px">Confirmation</span></li>
+</ol>
+</section>
 
-        <section class="cs-section">
-          <h2>The <em>solutions</em></h2>
-          <ul>
-            <li><strong>Category-based navigation:</strong> five categories (T-Shirts &amp; Shirts, Jackets &amp; Hoodies, Caps, Totes &amp; Bags, Mugs &amp; Tumblers) appear on the home page and as filters in the catalog.</li>
-            <li><strong>Product search:</strong> a search field in the navbar and on the catalog page.</li>
-            <li><strong>Visual stock status:</strong> sold-out products get a "Sold out" label and a dimmed add button.</li>
-            <li><strong>Quick shopping:</strong> a "+" button on product cards, a cart counter in the navbar, and a Track Order menu.</li>
-            <li><strong>Consistent design:</strong> a blue palette, uniform product cards, and a hero section that puts products up front.</li>
-            <li><strong>Laravel</strong> as the foundation of the application.</li>
-          </ul>
-        </section>
+<section style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px">The screens</h2>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/UI_UX_FLASH_BANK/FlashBank%2001%20Splash%20dan%20Login.png" target="_blank" rel="noopener" aria-label="Open screenshot Splash and login" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/UI_UX_FLASH_BANK/FlashBank%2001%20Splash%20dan%20Login.png" alt="FlashBank Splash and login" loading="lazy" style="display: block; width: 100%; height: auto" onerror="this.replaceWith('Splash and login: image not found')"></a><figcaption style="color: #a9bbb4; font-size: 14px">Splash and login</figcaption></figure>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/UI_UX_FLASH_BANK/FlashBank%2002%20Home%20Transfer%20Profil.png" target="_blank" rel="noopener" aria-label="Open screenshot Home, transfer, and profile" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/UI_UX_FLASH_BANK/FlashBank%2002%20Home%20Transfer%20Profil.png" alt="FlashBank Home, transfer, and profile" loading="lazy" style="display: block; width: 100%; height: auto" onerror="this.replaceWith('Home, transfer, and profile: image not found')"></a><figcaption style="color: #a9bbb4; font-size: 14px">Home, transfer, and profile</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/UI_UX_FLASH_BANK/FlashBank%2003%20Pengaturan.png" target="_blank" rel="noopener" aria-label="Open screenshot Settings" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/UI_UX_FLASH_BANK/FlashBank%2003%20Pengaturan.png" alt="FlashBank Settings" loading="lazy" style="display: block; width: 100%; height: auto" onerror="this.replaceWith('Settings: image not found')"></a><figcaption style="color: #a9bbb4; font-size: 14px">Settings</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/UI_UX_FLASH_BANK/FlashBank%2004%20Keamanan.png" target="_blank" rel="noopener" aria-label="Open screenshot Security" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/UI_UX_FLASH_BANK/FlashBank%2004%20Keamanan.png" alt="FlashBank Security" loading="lazy" style="display: block; width: 100%; height: auto" onerror="this.replaceWith('Security: image not found')"></a><figcaption style="color: #a9bbb4; font-size: 14px">Security</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/UI_UX_FLASH_BANK/FlashBank%2005%20Prototype.png" target="_blank" rel="noopener" aria-label="Open screenshot Prototype" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/UI_UX_FLASH_BANK/FlashBank%2005%20Prototype.png" alt="FlashBank Prototype" loading="lazy" style="display: block; width: 100%; height: auto" onerror="this.replaceWith('Prototype: image not found')"></a><figcaption style="color: #a9bbb4; font-size: 14px">Prototype</figcaption></figure>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><a href="images/UI_UX_FLASH_BANK/FlashBank%20Cover%20C.png" target="_blank" rel="noopener" aria-label="Open screenshot FlashBank overview" style="display: block; width: 100%; overflow: hidden; border-radius: 16px; background: #0a1714; color: #a9bbb4"><img src="images/UI_UX_FLASH_BANK/FlashBank%20Cover%20C.png" alt="FlashBank overview" loading="lazy" style="display: block; width: 100%; height: auto" onerror="this.replaceWith('FlashBank overview: image not found')"></a><figcaption style="color: #a9bbb4; font-size: 14px">FlashBank overview</figcaption></figure>
+</section>
 
-        <section class="cs-section">
-          <h2>The <em>outcomes</em></h2>
-          <ul>
-            <li>An online store with a home page, catalog, search, category filters, cart, and order tracking in one application.</li>
-            <li>Products are easier to find through categories and search.</li>
-            <li>A tidy interface that stays consistent with the identity of Universitas Brawijaya.</li>
-          </ul>
-        </section>
+<section style="background: #42f5a1; color: #06100e; border-radius: 32px; padding: 48px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px">The outcome</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; font-size: 17px; line-height: 1.6">
+<p style="margin: 0"><strong>An interactive prototype</strong> that runs from the splash screen to transaction confirmation.</p>
+<p style="margin: 0"><strong>A consistent visual system</strong> across all screens.</p>
+<p style="margin: 0"><strong>Hands-on experience</strong> designing flows, components, and prototypes in Figma.</p>
+</div>
+</section>
 
-        <section class="cs-section">
-          <h2>Gallery</h2>
-          <div class="cs-gallery">
-            <figure class="cs-figure">
-              <div class="cs-shot">
-                <span>Home page: image not found</span>
-                <img src="images/Brawchandise%2001%20Beranda.png" alt="Brawchandise home page" loading="lazy"
-                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
-                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2001%20Beranda.png'}else{this.remove()}">
-              </div>
-              <figcaption>Home page</figcaption>
-            </figure>
-            <figure class="cs-figure">
-              <div class="cs-shot">
-                <span>Catalog: image not found</span>
-                <img src="images/Brawchandise%2002%20Katalog.png" alt="Brawchandise catalog" loading="lazy"
-                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
-                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2002%20Katalog.png'}else{this.remove()}">
-              </div>
-              <figcaption>Catalog</figcaption>
-            </figure>
-            <figure class="cs-figure">
-              <div class="cs-shot">
-                <span>Product detail: image not found</span>
-                <img src="images/Brawchandise%2003%20Detail%20Produk.png" alt="Brawchandise product detail" loading="lazy"
-                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
-                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2003%20Detail%20Produk.png'}else{this.remove()}">
-              </div>
-              <figcaption>Product detail</figcaption>
-            </figure>
-            <figure class="cs-figure">
-              <div class="cs-shot">
-                <span>Cart and login: image not found</span>
-                <img src="images/Brawchandise%2004%20Keranjang%20dan%20Login.png" alt="Brawchandise cart and login" loading="lazy"
-                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
-                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2004%20Keranjang%20dan%20Login.png'}else{this.remove()}">
-              </div>
-              <figcaption>Cart and login</figcaption>
-            </figure>
-            <figure class="cs-figure">
-              <div class="cs-shot">
-                <span>Checkout: image not found</span>
-                <img src="images/Brawchandise%2005%20Checkout.png" alt="Brawchandise checkout" loading="lazy"
-                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
-                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2005%20Checkout.png'}else{this.remove()}">
-              </div>
-              <figcaption>Checkout</figcaption>
-            </figure>
-            <figure class="cs-figure">
-              <div class="cs-shot">
-                <span>Admin dashboard: image not found</span>
-                <img src="images/Brawchandise%2006%20Dashboard%20Admin.png" alt="Brawchandise admin dashboard" loading="lazy"
-                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
-                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2006%20Dashboard%20Admin.png'}else{this.remove()}">
-              </div>
-              <figcaption>Admin dashboard</figcaption>
-            </figure>
-            <figure class="cs-figure">
-              <div class="cs-shot">
-                <span>Product management: image not found</span>
-                <img src="images/Brawchandise%2007%20Kelola%20Produk.png" alt="Brawchandise product management" loading="lazy"
-                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('filled')"
-                  onerror="if(!this.dataset.retry){this.dataset.retry=1;this.src='Brawchandise%2007%20Kelola%20Produk.png'}else{this.remove()}">
-              </div>
-              <figcaption>Product management</figcaption>
-            </figure>
-          </div>
-        </section>
       </div>
     </div>
   </div>
@@ -1796,7 +1741,7 @@
     const navLinks = document.querySelectorAll(".nav-link");
 
     function updateActiveLink() {
-      const inCase = location.hash === "#brawchandise";
+      const inCase = ["#brawchandise", "#flashbank"].includes(location.hash);
       let current = inCase ? "projects" : sections[0].id;
       if (!inCase) sections.forEach(section => {
         if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section.id;
@@ -1894,22 +1839,6 @@
       revealObserver.observe(element);
     });
 
-    // Filter Featured Projects
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-        filterButtons.forEach(other => {
-          const selected = other === button;
-          other.classList.toggle("active", selected);
-          other.setAttribute("aria-pressed", String(selected));
-        });
-        document.querySelectorAll(".project-card").forEach(card => {
-          card.classList.toggle("hidden", filter !== "all" && card.dataset.category !== filter);
-        });
-      });
-    });
-
     // Project detail modal
     const modal = document.getElementById("projectModal");
     const modalTitle = document.getElementById("modalTitle");
@@ -1981,9 +1910,9 @@
       ],
       projects: [
         "1. Brawchandise (E-Commerce, Laravel)",
-        "More projects coming soon.",
+        "2. FlashBank (UI/UX Design, Figma)",
         "",
-        "Type 'open 1' to see the details."
+        "Type 'open 1' or 'open 2' to see the details."
       ],
       experience: [
         "2026 - now    Universitas Brawijaya, Information Technology",
@@ -2168,18 +2097,22 @@
     })();
 
     // Pindah antara halaman utama dan studi kasus (berdasarkan alamat #)
+    // Untuk project baru: tambahkan satu baris di "cases"
     const mainView = document.querySelector("main");
-    const caseView = document.getElementById("caseView");
+    const cases = {
+      "#brawchandise": { view: document.getElementById("caseView"), title: "Brawchandise" },
+      "#flashbank": { view: document.getElementById("caseFlash"), title: "FlashBank" }
+    };
     const homeTitle = document.title;
 
     function showView() {
-      const inCase = location.hash === "#brawchandise";
-      const leavingCase = !inCase && !caseView.hidden;
-      mainView.hidden = inCase;
-      caseView.hidden = !inCase;
-      document.title = inCase ? "Brawchandise Case Study | Muhamad Iqbal" : homeTitle;
+      const current = cases[location.hash];
+      const leavingCase = !current && mainView.hidden;
+      mainView.hidden = Boolean(current);
+      Object.values(cases).forEach(item => { item.view.hidden = item !== current; });
+      document.title = current ? current.title + " Case Study | Muhamad Iqbal" : homeTitle;
 
-      if (inCase) window.scrollTo({ top: 0, behavior: "instant" });
+      if (current) window.scrollTo({ top: 0, behavior: "instant" });
       else if (leavingCase) {
         const target = document.getElementById(location.hash.slice(1));
         if (target) target.scrollIntoView({ behavior: "instant" });
@@ -2193,7 +2126,7 @@
 
     // "Back to top" di studi kasus tetap di halaman yang sama
     document.getElementById("backTop").addEventListener("click", event => {
-      if (caseView.hidden) return;
+      if (!mainView.hidden) return;
       event.preventDefault();
       window.scrollTo({ top: 0 });
     });
